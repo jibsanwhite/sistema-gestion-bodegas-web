@@ -36,3 +36,23 @@
 - README.md reescrito con las funciones actuales: usuarios y roles,
   sesiones, bloqueo anti fuerza bruta, edición de precios, historial
   interno (errores + cambios de precios) y estructura real de archivos.
+
+## 2026-12-10 — Demo del producto sin marca, sin cifras sin rotular
+- `index.html` deja de ser el panel del negocio y pasa a ser la demo del producto:
+  desaparece el nombre del negocio del título, la cabecera y el pie, y con él
+  los emojis de marca.
+- Paleta sobria: un acento verde-teal y neutros; fuera el degradado rosa→azul y
+  el violeta de las categorías. El color queda solo para señalar alertas.
+- Las cifras de ejemplo van rotuladas en pantalla (franja fija y sello
+  «Demostración»), no solo en un comentario del JSON.
+- Estilos y scripts pasan a archivos separados (`estilo.css`, `app.js`,
+  `demo-datos.js`): la política de seguridad del panel privado descarta el CSS y
+  el JS en línea, y así la misma carpeta sirve de vista previa y de sitio.
+- Correcciones: la rejilla de cifras cerraba la etiqueta tras la primera tarjeta
+  y dejaba tres fuera; el gráfico decía «últimos 14 días» y pintaba tres barras
+  del ancho total; el stock salía como «unidads»; la fecha de cabecera estaba
+  escrita a mano y contradecía los datos.
+- Añadidos favicon en data-URI, `description`, `og:*` y `theme-color`.
+- Versión anterior guardada en `respaldos/index-antes-2026-12-09.html` (commit
+  anterior: 92e5c24).
+- Capturas de la demo publicada en `capturas/`.

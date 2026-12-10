@@ -16,7 +16,14 @@ La demo es solo visual: no incluye login ni administración (esos viven en el si
 ## 📁 Estructura
 
 ```
-├── index.html          # Aplicación web (HTML + CSS + JS en un solo archivo)
+├── index.html          # Demo del producto (marcado, con datos ficticios)
+├── estilo.css          # Hoja de estilos de la demo
+├── app.js              # Comportamiento de la demo (pestañas, listas, gráfico)
+├── demo-datos.js       # Datos ficticios de la demo
+├── capturas/           # Capturas de la demo publicada
+├── catalogo-publico.html  # Catálogo de pedidos por WhatsApp (uso del negocio)
+├── catalogo-publico.json  # Productos de ese catálogo
+├── respaldos/          # Copias fechadas de versiones anteriores
 ├── Codigo.gs           # Google Apps Script principal (sirve el HTML desde Drive)
 ├── Seguridad.gs        # Usuarios, roles, sesiones y registro (archivo separado)
 ├── Codigo_seguro.gs    # Versión anterior (contraseña única, superada)
