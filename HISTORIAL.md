@@ -56,3 +56,19 @@
 - Versión anterior guardada en `respaldos/index-antes-2026-12-09.html` (commit
   anterior: 92e5c24).
 - Capturas de la demo publicada en `capturas/`.
+
+## 2026-12-10 — Identidad verde tonal (opción B)
+- El verde deja de ser superficie y pasa a acento: cabecera verde profunda
+  (`#12291B`), acento `#1F6B3B`, texto `#144A28` y tinte `#E9F3EC`. Lienzo casi
+  blanco (`#F8FAF7`), bordes de 1 px y sombra de 2 px.
+- Ámbar desaturado (`#9C6A12` sobre `#FBF3E3`) solo para avisos; el `#FFB300`
+  anterior competía con el verde.
+- Tipografía con más peso en la jerarquía: números tabulares, tracking negativo
+  y rótulos en versalitas espaciadas. Etiquetas de dos líneas alineadas para que
+  las cifras queden a la misma altura.
+- Logotipo con el icono de tienda de la APK en SVG; la pastilla de tres líneas
+  anterior se leía como botón de menú.
+- Formato de miles corregido: `$1.200` en vez de `$1200` (toLocaleString dependía
+  del ICU del navegador).
+- Variante descartada conservada en `[data-tema="claro"]` de `estilo.css`.
+- Capturas actualizadas en `capturas/` (escritorio y móvil).

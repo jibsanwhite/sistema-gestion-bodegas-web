@@ -8,8 +8,11 @@
   var D = window.DEMO;
   if (!D) return;
 
+  /* Millares con punto: en Cuba se lee "1.200", y toLocaleString("es") depende
+     del ICU del navegador, así que se agrupa a mano para que no cambie nunca. */
   function fmt(n) {
-    return "$" + Math.round(n).toLocaleString("es");
+    var s = String(Math.round(n));
+    return "$" + s.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
   }
 
   function el(tag, clase, texto) {
@@ -36,7 +39,7 @@
     caja.innerHTML = "";
     D.dias.forEach(function (d) {
       var col = el("div", "columna");
-      var barra = el("div", "barra" + (d.total < max * 0.6 ? " bajo" : ""));
+      var barra = el("div", "barra" + (d.total === max ? " pico" : ""));
       barra.style.height = Math.max(2, Math.round((d.total / max) * 118)) + "px";
       barra.title = d.fecha + ": " + fmt(d.total);
       var dia = el("span", "dia", d.fecha);
