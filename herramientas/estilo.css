@@ -1,0 +1,196 @@
+/* BodegaControl · Herramientas gratuitas
+   Misma identidad que la demo: verde tonal, cabecera profunda, ámbar para
+   avisos. Sin frameworks ni fuentes externas. */
+
+:root{
+  --tinta:#111B15;
+  --tinta-2:#33413A;
+  --muted:#6D7B72;
+  --linea:#E2E8E1;
+  --linea-tenue:rgba(17,27,21,.06);
+  --papel:#F8FAF7;
+  --blanco:#ffffff;
+  --verde:#1F6B3B;
+  --verde-prof:#144A28;
+  --verde-tinte:#E9F3EC;
+  --ambar:#9C6A12;
+  --ambar-tinte:#FBF3E3;
+  --rojo:#A23A33;
+  --rojo-tinte:#F8E9E7;
+  --radio:14px;
+  --radio-chico:10px;
+  --sombra:0 1px 2px rgba(17,27,21,.04);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:var(--papel);color:var(--tinta);line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* Cabecera */
+.cabecera{
+  background:#12291B;color:#fff;border-top:3px solid var(--verde);
+  padding:.9rem 1.25rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;
+}
+.marca{display:flex;align-items:center;gap:.6rem;min-width:0;text-decoration:none;color:#fff}
+.marca-icono{
+  width:28px;height:28px;flex:none;border-radius:8px;display:grid;place-items:center;
+  background:var(--verde);color:#fff;
+}
+.marca h1{font-size:1.02rem;font-weight:750;letter-spacing:-.02em;white-space:nowrap}
+.marca p{font-size:.73rem;color:#9FC2AC;white-space:nowrap}
+.cabecera .volver{font-size:.78rem;color:#9FC2AC;text-decoration:none;white-space:nowrap}
+.cabecera .volver:hover{color:#fff;text-decoration:underline}
+
+/* Franja de marca, no un pie gris */
+.franja{
+  background:var(--verde-tinte);border-bottom:1px solid #D5E6D9;
+  padding:.6rem 1.25rem;text-align:center;font-size:.82rem;color:var(--verde-prof);
+}
+.franja a{color:var(--verde-prof);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+
+main{max-width:1000px;margin:0 auto;padding:1.5rem 1.25rem 3rem}
+
+h1{font-size:1.6rem;line-height:1.2;letter-spacing:-.03em;font-weight:750;margin-bottom:.5rem}
+h2{font-size:1.05rem;letter-spacing:-.01em;font-weight:700;margin:2rem 0 .6rem}
+h3{font-size:.95rem;font-weight:650;margin:1.2rem 0 .4rem}
+p{margin-bottom:.8rem;color:var(--tinta-2)}
+.entradilla{font-size:1rem;color:var(--muted);max-width:62ch;margin-bottom:1.4rem}
+
+/* Rejilla de dos columnas: calculadora y explicación */
+.disposicion{display:grid;grid-template-columns:minmax(0,1fr);gap:1.4rem}
+@media (min-width:900px){
+  .disposicion{grid-template-columns:minmax(0,420px) minmax(0,1fr);align-items:start}
+  .columna-herramienta{position:sticky;top:1rem}
+}
+
+.tarjeta{
+  background:var(--blanco);border:1px solid var(--linea);border-radius:var(--radio);
+  padding:1.15rem 1.2rem;box-shadow:var(--sombra);margin-bottom:1rem;
+}
+.tarjeta h2{margin-top:0}
+
+.campo{margin-bottom:.85rem}
+.campo label{display:block;font-size:.78rem;font-weight:650;margin-bottom:.28rem;color:var(--tinta-2)}
+.campo .pista{font-size:.72rem;color:var(--muted);font-weight:400}
+input[type="number"],input[type="text"],select{
+  width:100%;min-height:44px;padding:.55rem .7rem;font:inherit;font-size:.95rem;
+  color:var(--tinta);background:#fff;border:1px solid var(--linea);border-radius:var(--radio-chico);
+  outline:none;font-variant-numeric:tabular-nums;
+}
+input:focus,select:focus{border-color:var(--verde);box-shadow:0 0 0 3px var(--verde-tinte)}
+
+.fila{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+@media (max-width:420px){.fila{grid-template-columns:1fr}}
+
+button{
+  font:inherit;font-size:.9rem;font-weight:650;min-height:44px;padding:.6rem 1rem;
+  border-radius:var(--radio-chico);border:1px solid var(--linea);background:#fff;color:var(--tinta-2);
+  cursor:pointer;
+}
+button:hover{border-color:#C9D6CC}
+button.principal{
+  width:100%;background:var(--verde);border-color:var(--verde);color:#fff;
+  font-size:.95rem;margin-top:.2rem;
+}
+button.principal:hover{background:var(--verde-prof)}
+button.enlace{
+  background:none;border:0;color:var(--verde-prof);text-decoration:underline;
+  text-underline-offset:2px;padding:.3rem 0;min-height:auto;font-size:.8rem;
+}
+
+/* Resultados */
+.resultado{border-top:1px solid var(--linea);margin-top:1rem;padding-top:.9rem}
+.resultado dl{display:grid;grid-template-columns:1fr auto;gap:.35rem .8rem;align-items:baseline}
+.resultado dt{font-size:.8rem;color:var(--muted)}
+.resultado dd{font-size:1rem;font-weight:700;font-variant-numeric:tabular-nums;text-align:right;letter-spacing:-.01em}
+/* La fila destacada ocupa el ancho completo y lleva su propia rejilla interna */
+.resultado .destacado{
+  grid-column:1 / -1;display:grid;grid-template-columns:1fr auto;
+  gap:.35rem .8rem;align-items:baseline;
+  margin:.35rem 0;padding:.5rem 0;border-top:1px solid var(--linea-tenue);
+}
+.resultado .destacado dt{font-size:.8rem;color:var(--muted)}
+.resultado .destacado dd{font-size:1.4rem;color:var(--verde-prof);letter-spacing:-.03em}
+@media (max-width:360px){
+  .resultado .destacado{grid-template-columns:1fr}
+  .resultado .destacado dd{text-align:left}
+}
+.resultado .aviso{
+  margin-top:.8rem;background:var(--ambar-tinte);border:1px solid #EFDFC0;border-radius:var(--radio-chico);
+  padding:.6rem .7rem;font-size:.8rem;color:#6E5320;
+}
+.resultado .error{
+  margin-top:.8rem;background:var(--rojo-tinte);border:1px solid #E9CFCC;border-radius:var(--radio-chico);
+  padding:.6rem .7rem;font-size:.8rem;color:var(--rojo);
+}
+.resultado .exito{
+  margin-top:.8rem;background:var(--verde-tinte);border:1px solid #CFE3D5;border-radius:var(--radio-chico);
+  padding:.6rem .7rem;font-size:.8rem;color:var(--verde-prof);
+}
+
+/* Filas de cargos y abonos */
+.filas{list-style:none;margin:.4rem 0 .6rem}
+.filas li{display:grid;grid-template-columns:1fr 108px 32px;gap:.4rem;margin-bottom:.4rem;align-items:center}
+.filas li input{min-height:38px;font-size:.88rem}
+.filas .quitar{
+  min-height:38px;width:32px;padding:0;border-radius:8px;border:1px solid var(--linea);
+  background:#fff;color:var(--muted);font-size:1rem;line-height:1;
+}
+.filas .quitar:hover{color:var(--rojo);border-color:#E9CFCC}
+
+.tabla-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.85rem;margin:.4rem 0 .8rem}
+th,td{padding:.5rem .45rem;border-bottom:1px solid var(--linea-tenue);text-align:left;white-space:nowrap}
+th{font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+
+/* Texto de apoyo */
+.explicacion p, .explicacion li{color:var(--tinta-2)}
+.explicacion ul{padding-left:1.1rem;margin-bottom:.9rem}
+.explicacion li{margin-bottom:.35rem}
+code{
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86em;
+  background:var(--verde-tinte);color:var(--verde-prof);padding:.1rem .3rem;border-radius:4px;
+}
+.ejemplo{
+  background:var(--blanco);border:1px solid var(--linea);border-left:3px solid var(--verde);
+  border-radius:8px;padding:.75rem .9rem;margin:.8rem 0 1rem;font-size:.88rem;
+}
+details{
+  border-bottom:1px solid var(--linea-tenue);padding:.7rem 0;
+}
+details summary{cursor:pointer;font-weight:650;font-size:.9rem;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:" +";color:var(--verde);font-weight:700}
+details[open] summary::after{content:" −"}
+details p{margin:.5rem 0 0;font-size:.88rem}
+
+/* Índice de herramientas */
+.rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem;margin:1.4rem 0}
+.herramienta{
+  display:block;background:#fff;border:1px solid var(--linea);border-radius:var(--radio);
+  padding:1.1rem 1.2rem;text-decoration:none;color:inherit;box-shadow:var(--sombra);
+  transition:border-color .15s ease, transform .15s ease;
+}
+.herramienta:hover{border-color:#BFD9C8;transform:translateY(-1px)}
+.herramienta h2{font-size:1rem;margin:0 0 .3rem}
+.herramienta p{font-size:.85rem;color:var(--muted);margin:0 0 .6rem}
+.herramienta .ir{font-size:.82rem;font-weight:700;color:var(--verde-prof)}
+.herramienta .pendiente{
+  display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--ambar);background:var(--ambar-tinte);border:1px solid #EFDFC0;border-radius:999px;
+  padding:.1rem .5rem;margin-bottom:.5rem;
+}
+
+footer{
+  border-top:1px solid var(--linea);padding:1.6rem 1.25rem 2.4rem;
+  text-align:center;font-size:.76rem;color:var(--muted);
+}
+footer a{color:var(--verde-prof);text-decoration:none}
+footer a:hover{text-decoration:underline}
+
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

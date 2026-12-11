@@ -72,3 +72,18 @@
   del ICU del navegador).
 - Variante descartada conservada en `[data-tema="claro"]` de `estilo.css`.
 - Capturas actualizadas en `capturas/` (escritorio y móvil).
+
+## 2026-12-10 — Herramientas gratuitas y licencia propietaria
+- Nuevas páginas en `herramientas/`: índice, **calculadora de fiados y abonos** y
+  **conversor CUP ↔ USD ↔ MLC con margen por divisa**. Sin registro, sin
+  servidor de datos y con el cálculo en el navegador.
+- Cada herramienta tiene su propia URL, texto de apoyo, ejemplo resuelto y
+  preguntas frecuentes, más datos estructurados (`SoftwareApplication`,
+  `FAQPage`, `BreadcrumbList`) para que la lean también los buscadores y los
+  motores de IA.
+- Marca de BodegaControl en franja superior y cabecera, no en un pie gris.
+- `LICENSE`: licencia propietaria, todos los derechos reservados. El uso de las
+  herramientas gratuitas sigue siendo libre; lo que no se permite es copiar el
+  código ni revenderlo. El README explica la diferencia y ya no dice «uso
+  privado» a secas.
+- README reescrito: producto, herramientas, estructura real y licencia.

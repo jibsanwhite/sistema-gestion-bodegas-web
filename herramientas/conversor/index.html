@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conversor de CUP, USD y MLC con margen (gratis, sin registro) | BodegaControl</title>
+<meta name="description" content="Convierte entre CUP, USD y MLC con la tasa que tú pongas y un margen distinto por divisa. Muestra la tasa efectiva y el desglose del cálculo. Sin cuenta y sin instalar nada.">
+<meta name="theme-color" content="#12291B">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://jibsanwhite.github.io/sistema-gestion-bodegas-web/herramientas/conversor/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Conversor CUP ↔ USD ↔ MLC con margen por divisa">
+<meta property="og:description" content="Tasa propia, margen por divisa y el cálculo a la vista. Gratis y sin registro.">
+<meta property="og:url" content="https://jibsanwhite.github.io/sistema-gestion-bodegas-web/herramientas/conversor/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231F6B3B'/%3E%3Cpath d='M8 12h16l-1.5 12h-13z' fill='%23ffffff'/%3E%3Cpath d='M12 12a4 4 0 0 1 8 0' stroke='%23f7f8f9' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../estilo.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Conversor CUP, USD y MLC con margen",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "description": "Convierte entre pesos cubanos, dólares y MLC usando una tasa propia y un margen por divisa, mostrando la tasa efectiva aplicada.",
+      "url": "https://jibsanwhite.github.io/sistema-gestion-bodegas-web/herramientas/conversor/",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CUP" },
+      "isAccessibleForFree": true,
+      "publisher": { "@type": "Organization", "name": "BodegaControl" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿De dónde salen las tasas de cambio?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Las escribes tú. La herramienta no se conecta a ningún sitio ni inventa una tasa: en Cuba el cambio informal se mueve a diario y cada negocio trabaja con el suyo, así que ponerlo a mano es lo único que no te va a mentir."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué es el margen por divisa?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Es el porcentaje que se suma a la tasa base para cubrir el riesgo y la comisión de cambiar. Con un margen del 4 % sobre una tasa de 320 CUP por dólar, la tasa efectiva queda en 332,8 CUP."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cómo convierto de USD a MLC si no hay tasa directa?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La conversión pasa por el peso cubano: primero los dólares se llevan a CUP con su tasa efectiva y después esos pesos se llevan a MLC dividiendo por la tasa efectiva del MLC. Es lo que hace el conversor por dentro."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Se guardan mis tasas?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. El cálculo ocurre en tu navegador y no se envía ni se almacena nada. Si recargas la página, vuelve a los valores de ejemplo."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "BodegaControl", "item": "https://jibsanwhite.github.io/sistema-gestion-bodegas-web/" },
+        { "@type": "ListItem", "position": 2, "name": "Herramientas gratuitas", "item": "https://jibsanwhite.github.io/sistema-gestion-bodegas-web/herramientas/" },
+        { "@type": "ListItem", "position": 3, "name": "Conversor CUP, USD y MLC" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="cabecera">
+  <a class="marca" href="../../index.html">
+    <span class="marca-icono" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M20 4H4v2h16V4zm1 5H3l1.5 5h2V11h3v3h6v-3h3v3h2L21 9zM5 13v7h14v-7h-2v5h-3v-3H10v3H7v-5H5z"/></svg>
+    </span>
+    <div>
+      <h1>BodegaControl</h1>
+      <p>Herramientas gratuitas</p>
+    </div>
+  </a>
+  <a class="volver" href="../">← Todas las herramientas</a>
+</header>
+
+<p class="franja">
+  <strong>Creado por BodegaControl</strong> · el software de gestión para bodegas ·
+  <a href="../../index.html">ver la demo</a>
+</p>
+
+<main>
+  <h1>Conversor de CUP, USD y MLC</h1>
+  <p class="entradilla">Pon la tasa con la que trabajas y el margen de cada divisa: convierte en un segundo y mira la tasa efectiva que se aplicó, sin cuentas a mano ni tasas inventadas.</p>
+
+  <div class="disposicion">
+
+    <div class="columna-herramienta">
+      <div class="tarjeta">
+        <h2>Tasas</h2>
+        <div class="fila">
+          <div class="campo">
+            <label for="tasa-usd">1 USD = <span class="pista">CUP</span></label>
+            <input type="number" id="tasa-usd" min="1" step="0.01" value="320" inputmode="decimal">
+          </div>
+          <div class="campo">
+            <label for="margen-usd">Margen USD <span class="pista">%</span></label>
+            <input type="number" id="margen-usd" min="0" step="0.1" value="4" inputmode="decimal">
+          </div>
+        </div>
+        <div class="fila">
+          <div class="campo">
+            <label for="tasa-mlc">1 MLC = <span class="pista">CUP</span></label>
+            <input type="number" id="tasa-mlc" min="1" step="0.01" value="250" inputmode="decimal">
+          </div>
+          <div class="campo">
+            <label for="margen-mlc">Margen MLC <span class="pista">%</span></label>
+            <input type="number" id="margen-mlc" min="0" step="0.1" value="6" inputmode="decimal">
+          </div>
+        </div>
+
+        <h2>Convertir</h2>
+        <div class="campo">
+          <label for="monto">Monto</label>
+          <input type="number" id="monto" min="0" step="0.01" value="100" inputmode="decimal">
+        </div>
+        <div class="fila">
+          <div class="campo">
+            <label for="desde">De</label>
+            <select id="desde">
+              <option value="CUP">CUP — peso</option>
+              <option value="USD" selected>USD — dólar</option>
+              <option value="MLC">MLC — convertible</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="hacia">A</label>
+            <select id="hacia">
+              <option value="CUP" selected>CUP — peso</option>
+              <option value="USD">USD — dólar</option>
+              <option value="MLC">MLC — convertible</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="resultado" id="resultado" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <div class="explicacion">
+      <h2>Cómo se convierte y por qué el margen importa</h2>
+      <p>En Cuba el cambio no es un número fijo que salga de una tabla oficial: se mueve, y cada negocio trabaja con la tasa que consigue. Por eso esta herramienta <strong>no trae tasas automáticas</strong>. Tú pones la base y el margen, y ella hace la cuenta y te enseña qué tasa se aplicó, para que nadie tenga que fiarse de un resultado sin ver el cálculo.</p>
+      <p><code>Tasa efectiva = Tasa base × (1 + margen ÷ 100)</code></p>
+      <p>El margen es lo que se suma para cubrir el riesgo y la comisión de cambiar: el tiempo, la pérdida al revender divisa y el hecho de que la tasa se mueva entre que cobras y repones. No es un impuesto, es tu decisión, y por eso va por divisa: el dólar y el MLC no se mueven igual.</p>
+
+      <div class="ejemplo">
+        <strong>Ejemplo.</strong> Base USD 320 CUP con margen 4 % → tasa efectiva <strong>332,80 CUP</strong>.<br>
+        250 USD a CUP: <strong>83.200 CUP</strong>.<br>
+        Base MLC 250 CUP con margen 6 % → <strong>265 CUP</strong>.<br>
+        Pasar 50.000 CUP a MLC: 50.000 ÷ 265 = <strong>188,68 MLC</strong>.
+      </div>
+
+      <h3>Cómo pasa de una divisa a otra</h3>
+      <p>Siempre por el peso cubano, que es la moneda en la que están las dos tasas:</p>
+      <ul>
+        <li>De divisa a CUP: se multiplica el monto por la tasa efectiva de esa divisa.</li>
+        <li>De CUP a divisa: se divide el monto entre la tasa efectiva de la divisa de destino.</li>
+        <li>De divisa a divisa distinta (USD → MLC): se multiplica por la tasa efectiva del origen y se divide entre la del destino. Son las dos operaciones anteriores seguidas.</li>
+      </ul>
+
+      <h3>Los tres errores que quitan dinero</h3>
+      <ul>
+        <li><strong>Usar la tasa de ayer.</strong> Si la tasa se movió y no la actualizas, el margen se lo come o lo regalas.</li>
+        <li><strong>Mezclar monedas en una misma cuenta.</strong> Un fiado en CUP y un abono en USD no se restan sin convertir primero, con la misma tasa para anotar y para cobrar.</li>
+        <li><strong>Anotar el resultado sin la tasa.</strong> Dentro de un mes nadie recuerda a cómo se cambió. Guarda la tasa efectiva junto al monto.</li>
+      </ul>
+
+      <h2>Preguntas frecuentes</h2>
+      <details>
+        <summary>¿Qué margen pongo?</summary>
+        <p>El que cubra tu riesgo real: si repones divisa a la tasa del día y sueles tardar, un 3–6 % es habitual; si cambias con mucha frecuencia, menos. Lo importante es que el margen sea una decisión escrita y no un número que cambia según quién esté delante.</p>
+      </details>
+      <details>
+        <summary>¿Puedo convertir con margen cero?</summary>
+        <p>Sí. Con margen 0 la tasa efectiva es igual a la base, y el resultado es el cambio «puro». Sirve para comparar con lo que ofrecen otros.</p>
+      </details>
+      <details>
+        <summary>¿Por qué no trae las tasas del día?</summary>
+        <p>Porque no hay una fuente fiable y estable a la que conectarse sin inventar, y una tasa vieja presentada como oficial es peor que no tener ninguna. Prefiero un conversor honesto que te obliga a poner la tuya.</p>
+      </details>
+      <details>
+        <summary>¿Se guardan las tasas o los montos?</summary>
+        <p>No. Nada sale de tu navegador ni se almacena. Al recargar vuelven los valores de ejemplo.</p>
+      </details>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p><a href="../">Herramientas gratuitas</a> · <a href="../../index.html">Demo de BodegaControl</a></p>
+  <p>BodegaControl · cálculos en tu navegador, sin cuentas ni registros.</p>
+</footer>
+
+<script src="calc.js"></script>
+</body>
+</html>

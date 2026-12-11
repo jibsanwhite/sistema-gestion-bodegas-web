@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de fiados y abonos para bodegas (gratis, sin registro) | BodegaControl</title>
+<meta name="description" content="Calcula cuánto debe un cliente de tu bodega: suma los fiados, resta los abonos y mira el saldo vivo, el porcentaje pagado y cuánto tendría que abonar al día para quedar limpio. Sin cuenta y sin instalar nada.">
+<meta name="theme-color" content="#12291B">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://jibsanwhite.github.io/sistema-gestion-bodegas-web/herramientas/fiados/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Calculadora de fiados y abonos para bodegas">
+<meta property="og:description" content="Cuánto debe el cliente, cuánto abonó y cuánto falta. Gratis y sin registro.">
+<meta property="og:url" content="https://jibsanwhite.github.io/sistema-gestion-bodegas-web/herramientas/fiados/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231F6B3B'/%3E%3Cpath d='M8 12h16l-1.5 12h-13z' fill='%23ffffff'/%3E%3Cpath d='M12 12a4 4 0 0 1 8 0' stroke='%23f7f8f9' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../estilo.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Calculadora de fiados y abonos para bodegas",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "description": "Calcula el saldo vivo de un fiado: total fiado, abonos, pendiente, porcentaje pagado y ritmo de pago necesario.",
+      "url": "https://jibsanwhite.github.io/sistema-gestion-bodegas-web/herramientas/fiados/",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CUP" },
+      "isAccessibleForFree": true,
+      "publisher": { "@type": "Organization", "name": "BodegaControl" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Cómo se calcula cuánto debe un cliente de fiado?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Se suma todo lo que se le fiado (cada compra anotada) y se le resta todo lo que ha abonado. El resultado es el saldo vivo. Si en el camino hubo devoluciones, se restan también del total fiado."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Para qué sirve el ritmo de pago?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Divide el saldo pendiente entre los días que faltan para una fecha objetivo. Dice cuánto tendría que abonar el cliente cada día para quedar limpio sin discutir cifras a ojo."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Tengo que registrarme para usar la calculadora?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Se abre en el navegador, se escribe y se ve el resultado al instante. No hay cuenta, no se envía nada a ningún servidor y no se guarda nada."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Funciona sin internet?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí, una vez cargada la página funciona sin conexión, porque el cálculo se hace en el propio teléfono. Si se recarga sin datos puede no abrir."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "BodegaControl", "item": "https://jibsanwhite.github.io/sistema-gestion-bodegas-web/" },
+        { "@type": "ListItem", "position": 2, "name": "Herramientas gratuitas", "item": "https://jibsanwhite.github.io/sistema-gestion-bodegas-web/herramientas/" },
+        { "@type": "ListItem", "position": 3, "name": "Calculadora de fiados y abonos" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="cabecera">
+  <a class="marca" href="../../index.html">
+    <span class="marca-icono" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M20 4H4v2h16V4zm1 5H3l1.5 5h2V11h3v3h6v-3h3v3h2L21 9zM5 13v7h14v-7h-2v5h-3v-3H10v3H7v-5H5z"/></svg>
+    </span>
+    <div>
+      <h1>BodegaControl</h1>
+      <p>Herramientas gratuitas</p>
+    </div>
+  </a>
+  <a class="volver" href="../">← Todas las herramientas</a>
+</header>
+
+<p class="franja">
+  <strong>Creado por BodegaControl</strong> · el software de gestión para bodegas ·
+  <a href="../../index.html">ver la demo</a>
+</p>
+
+<main>
+  <h1>Calculadora de fiados y abonos</h1>
+  <p class="entradilla">Anota lo que le fiado y lo que te ha ido pagando: te dice el saldo vivo, el porcentaje pagado y cuánto tendría que abonar cada día para quedar limpio.</p>
+
+  <div class="disposicion">
+
+    <div class="columna-herramienta">
+      <div class="tarjeta">
+        <div class="campo">
+          <label for="cliente">Cliente <span class="pista">(opcional)</span></label>
+          <input type="text" id="cliente" placeholder="Ej: Rosa" autocomplete="off">
+        </div>
+
+        <div class="campo">
+          <label for="fecha">Fecha del primer fiado</label>
+          <input type="date" id="fecha">
+        </div>
+
+        <h2 id="titulo-cargos">Fiados</h2>
+        <ul class="filas" id="cargos" aria-labelledby="titulo-cargos"></ul>
+        <button type="button" class="enlace" id="mas-cargo">+ Añadir otro fiado</button>
+
+        <h2 id="titulo-abonos">Abonos recibidos</h2>
+        <ul class="filas" id="abonos" aria-labelledby="titulo-abonos"></ul>
+        <button type="button" class="enlace" id="mas-abono">+ Añadir otro abono</button>
+
+        <div class="campo" style="margin-top:1rem">
+          <label for="meta">Quiero que quede limpio en <span class="pista">(días)</span></label>
+          <input type="number" id="meta" min="1" step="1" value="30" inputmode="numeric">
+        </div>
+
+        <div class="resultado" id="resultado" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <div class="explicacion">
+      <h2>Cómo se calcula el saldo de un fiado</h2>
+      <p>El saldo vivo de un cliente es una resta simple: todo lo que se le fiado menos todo lo que ha abonado.</p>
+      <p><code>Saldo pendiente = Total fiado − Total abonado</code></p>
+      <p>Lo que suele fallar no es la resta, es la libreta: un fiado apuntado en un papel, otro en el chat y un abono que nadie anotó. Por eso la calculadora admite <strong>varios fiados y varios abonos</strong> en la misma cuenta, y devuelve también el porcentaje pagado, que es lo que de verdad se discute en el mostrador.</p>
+
+      <div class="ejemplo">
+        <strong>Ejemplo.</strong> Le fiado $1.200 el día 2 y $800 el día 9. Abonó $500 el día 5 y $700 el día 12.<br>
+        Total fiado: <strong>$2.000</strong> · Abonado: <strong>$1.200</strong> · Pendiente: <strong>$800</strong> (60 % pagado).<br>
+        Para quedar limpio en 20 días: <strong>$40 al día</strong>.
+      </div>
+
+      <h3>Qué hace con los números</h3>
+      <ul>
+        <li><strong>Porcentaje pagado:</strong> abonos entre total fiado. Sirve para saber si el cliente va al día o se está quedando atrás.</li>
+        <li><strong>Días transcurridos:</strong> desde la fecha del primer fiado hasta hoy. Es el dato que convierte «me debe» en «me debe y hace cuánto».</li>
+        <li><strong>Ritmo necesario:</strong> pendiente entre los días que falten para la fecha objetivo. Si el resultado es más alto de lo que el cliente puede abonar, la fecha no es realista y conviene ajustarla antes de prometerla.</li>
+        <li><strong>A favor del cliente:</strong> si los abonos superan el fiado, la herramienta lo dice en vez de mostrar un saldo negativo.</li>
+      </ul>
+
+      <h3>Cuándo conviene usarla</h3>
+      <p>Cuando el cliente pregunta «¿y yo cuánto te debo?», cuando se acerca el cierre del mes, y justo antes de aceptar un fiado nuevo: con el saldo a la vista se decide mejor si se fía otra vez.</p>
+
+      <h2>Preguntas frecuentes</h2>
+      <details>
+        <summary>¿Se guardan los datos que escribo?</summary>
+        <p>No. Todo el cálculo ocurre en tu teléfono o computadora y la página no envía nada a ningún servidor. Al cerrar o recargar, los campos se vacían.</p>
+      </details>
+      <details>
+        <summary>¿Sirve para varios clientes a la vez?</summary>
+        <p>Está pensada para una cuenta por cliente: usa el campo de nombre y, si llevas varios, repite la operación cambiando el nombre. Para llevar todos los fiados de una bodega con su historial hace falta un cuaderno o un programa, no una calculadora.</p>
+      </details>
+      <details>
+        <summary>¿Y si el cliente debe en otra moneda?</summary>
+        <p>Convierte primero con el <a href="../conversor/">conversor CUP, USD y MLC</a> y anota todo en la misma moneda. Mezclar monedas en una misma cuenta es la forma más rápida de perder dinero sin darse cuenta.</p>
+      </details>
+      <details>
+        <summary>¿Necesito crear una cuenta?</summary>
+        <p>No. Esa es la idea: se abre, se usa y se cierra. Sin registro, sin correo, sin contraseña.</p>
+      </details>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p><a href="../">Herramientas gratuitas</a> · <a href="../../index.html">Demo de BodegaControl</a></p>
+  <p>BodegaControl · cálculos en tu navegador, sin cuentas ni registros.</p>
+</footer>
+
+<script src="calc.js"></script>
+</body>
+</html>
