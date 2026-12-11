@@ -1,0 +1,22 @@
+# BodegaControl · herramientas gratuitas
+# Se permite indexar todo: estas páginas existen para que las encuentre quien
+# busca cómo calcular un fiado o cambiar divisas en Cuba.
+User-agent: *
+Allow: /
+Disallow: /catalogo-publico.html
+Disallow: /catalogo-publico.json
+
+# Motores de IA: sin restricción, mismo criterio.
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://jibsanwhite.github.io/sistema-gestion-bodegas-web/sitemap.xml
