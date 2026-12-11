@@ -87,3 +87,15 @@
   código ni revenderlo. El README explica la diferencia y ya no dice «uso
   privado» a secas.
 - README reescrito: producto, herramientas, estructura real y licencia.
+
+## 2026-12-10 — Catálogo público: fuera los identificadores de Drive
+- Eliminados los dos enlaces de respaldo a Drive (`DATA_URL`, `DATA_URL_ALT`), que
+  dejaban el ID del libro de producción dentro de una página pública y solo
+  servían para una petición que el navegador bloqueaba por CORS.
+- El carrito deja de guardarse por posición del producto y pasa a hacerlo por
+  nombre: un cambio de orden en el JSON ya no puede mandar el pedido equivocado.
+- Al cargar, se descarta del carrito lo que ya no existe o está agotado.
+- Los precios se agrupan por miles con una función propia (`$2.800`), sin
+  depender del ICU del navegador.
+- «A domicilio» ya no promete envío gratis cuando no hay tarifa: dice «a
+  convenir» en la página y en el mensaje de WhatsApp.

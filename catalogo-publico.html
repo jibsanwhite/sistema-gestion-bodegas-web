@@ -68,25 +68,28 @@ main{padding:.9rem;max-width:1000px;margin:0 auto;padding-bottom:2rem}
 </main>
 <div class="carrito" id="carritoBar"></div>
 <script>
-/* Catálogo público de Alo Rico Rico — sin clave, solo productos y pedido.
-   Los datos vienen del JSON del catálogo alojado JUNTO a la página
-   (catalogo-publico.json, misma origen — el fetch a Drive falla por
-   CORS/redirección en el navegador aunque el archivo sea público).
-   Drive queda solo como respaldo. Esta página NO pide ni muestra
-   ventas, ganancias, fondo ni clientes. */
+/* Catálogo público de pedidos — sin clave, solo productos y pedido.
+   Los datos vienen de catalogo-publico.json, en la misma carpeta que esta
+   página. No hay respaldo remoto: si el JSON no carga, se avisa y se para.
+   Esta página NO pide ni muestra ventas, ganancias, fondo ni clientes. */
 var DATA_LOCAL='catalogo-publico.json';
-var DATA_URL='https://drive.usercontent.google.com/download?id=1r6cCU9fQd2ntCGS0uSn5tegAEfh3LzZX&export=download';
-var DATA_URL_ALT='https://drive.google.com/uc?export=download&id=1r6cCU9fQd2ntCGS0uSn5tegAEfh3LzZX';
-var WHATSAPP_PEDIDOS='5358559794'; /* +53 58559794, numero de D.J. para los pedidos */
-var COSTO_DOMICILIO=0; /* D.J.: dime el costo del domicilio y lo pongo aqui */
+var WHATSAPP_PEDIDOS='5358559794';
+var COSTO_DOMICILIO=0; /* 0 = a convenir; cuando haya tarifa, se pone aquí */
 var D=null, catF='Todos';
 var carrito={};
 var pedidoPago='efectivo';
 var pedidoEntrega='recoger';
 try{var _c=localStorage.getItem('arr_carrito_pub');if(_c)carrito=JSON.parse(_c)||{};}catch(e){carrito={};}
-function fmt(n){return '$'+Math.round(n).toLocaleString('es');}
+
+/* Millares con punto, sin depender del ICU del navegador. */
+function fmt(n){
+  var s=String(Math.round(Number(n)||0));
+  return '$'+s.replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+}
 function escA(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function norm(s){return String(s||'').toLowerCase();}
+function clave(p){return p.nombre;} /* el carrito se guarda por nombre, no por posición */
+
 function emojiDe(p){
   if(p.foto) return '<img src="'+escA(p.foto)+'" alt="">';
   var n=norm(p.nombre), c=p.categoria||'';
@@ -118,14 +121,22 @@ function fetchJsonTimeout(url,ms){
   }).catch(function(e){ clearTimeout(t); throw e; });
 }
 function pintarDatos(j){
-  D=j; pintarChips(); filtrar();
+  D=j;
+  /* Descarta del carrito lo que ya no exista o esté agotado. */
+  for(var k in carrito){
+    var sigue=false;
+    for(var i=0;i<D.productos.length;i++){
+      if(clave(D.productos[i])===k && D.productos[i].disponible) { sigue=true; break; }
+    }
+    if(!sigue) delete carrito[k];
+  }
+  guardarCarrito();
+  pintarChips(); filtrar();
   var np=document.getElementById('notaPie');
   if(np) np.textContent='Catálogo actualizado: '+(D.actualizado||'')+' · Los productos agotados se muestran en gris y no se pueden pedir. Los precios pueden cambiar sin aviso.';
 }
 function cargar(){
   fetchJsonTimeout(DATA_LOCAL,10000).then(pintarDatos)
-  .catch(function(){ return fetchJsonTimeout(DATA_URL,10000).then(pintarDatos); })
-  .catch(function(){ return fetchJsonTimeout(DATA_URL_ALT,10000).then(pintarDatos); })
   .catch(function(){
     document.getElementById('estado').innerHTML='<div class="error">No se pudo cargar el catálogo ahora mismo.<br>Revisa tu conexión y vuelve a intentarlo.</div>';
   });
@@ -142,19 +153,18 @@ function setCat(c,b){ catF=c; var x=document.querySelectorAll('#chips button'); 
 function filtrar(){
   if(!D) return;
   var q=document.getElementById('buscar').value.toLowerCase();
-  var lista=[];
-  for(var i=0;i<D.productos.length;i++){ var p=D.productos[i];
-    if((catF==='Todos'||p.categoria===catF) && p.nombre.toLowerCase().indexOf(q)>=0) lista.push(i); }
   var h='';
-  for(var j=0;j<lista.length;j++){
-    var i=lista[j], p=D.productos[i], c=carrito[i]||0;
-    var ctrl;
+  for(var i=0;i<D.productos.length;i++){
+    var p=D.productos[i];
+    if(catF!=='Todos' && p.categoria!==catF) continue;
+    if(p.nombre.toLowerCase().indexOf(q)<0) continue;
+    var c=carrito[clave(p)]||0, ctrl;
     if(!p.disponible){
       ctrl='<button disabled>Agotado</button>';
     } else if(c===0){
-      ctrl='<button data-add="'+i+'">＋ Añadir</button>';
+      ctrl='<button data-add="'+escA(clave(p))+'">＋ Añadir</button>';
     } else {
-      ctrl='<div class="stepper"><button data-i="'+i+'" data-d="-1">−</button><span>'+c+'</span><button data-i="'+i+'" data-d="1">+</button></div>';
+      ctrl='<div class="stepper"><button data-i="'+escA(clave(p))+'" data-d="-1">−</button><span>'+c+'</span><button data-i="'+escA(clave(p))+'" data-d="1">+</button></div>';
     }
     h+='<div class="prod'+(p.disponible?'':' agotado')+'"><div class="foto">'+emojiDe(p)+'</div>'
       +'<div class="n">'+escA(p.nombre)+'</div><span class="cat">'+escA(p.categoria)+'</span>'
@@ -169,11 +179,17 @@ function filtrar(){
   pintarCarrito();
 }
 function guardarCarrito(){ try{ localStorage.setItem('arr_carrito_pub',JSON.stringify(carrito)); }catch(e){} }
-function cambiarCant(i,d){
-  if(!D||!D.productos[i]||!D.productos[i].disponible) return;
-  var stock=D.productos[i].stock||0, c=(carrito[i]||0)+d;
+function productoPorClave(k){
+  if(!D) return null;
+  for(var i=0;i<D.productos.length;i++){ if(clave(D.productos[i])===k) return D.productos[i]; }
+  return null;
+}
+function cambiarCant(k,d){
+  var p=productoPorClave(k);
+  if(!p||!p.disponible) return;
+  var stock=p.stock||0, c=(carrito[k]||0)+d;
   if(c<0) c=0; if(c>stock) c=stock;
-  if(c===0) delete carrito[i]; else carrito[i]=c;
+  if(c===0) delete carrito[k]; else carrito[k]=c;
   guardarCarrito(); filtrar();
   var pb=document.getElementById('pedidoBox');
   if(pb && pb.innerHTML!=='') verPedido(false);
@@ -181,7 +197,10 @@ function cambiarCant(i,d){
 function numCarrito(){ var n=0; for(var k in carrito) n+=carrito[k]; return n; }
 function totalesCarrito(){
   var ef=0, tr=0;
-  for(var k in carrito){ var p=D.productos[k]; if(!p) continue; ef+=p.precio*carrito[k]; tr+=p.precio_transf*carrito[k]; }
+  for(var k in carrito){
+    var p=productoPorClave(k); if(!p) continue;
+    ef+=p.precio*carrito[k]; tr+=p.precio_transf*carrito[k];
+  }
   return {ef:ef, tr:tr};
 }
 function pintarCarrito(){
@@ -192,6 +211,9 @@ function pintarCarrito(){
   bar.innerHTML='<div class="t">🛒 Tu pedido: '+n+' producto'+(n>1?'s':'')+'<small>Total '+fmt(t.ef)+' · Efectivo</small></div>'
     +'<button onclick="verPedido(true)">📲 Pedir por WhatsApp</button>';
 }
+function etiquetaDomicilio(){
+  return COSTO_DOMICILIO>0 ? 'A domicilio (+'+fmt(COSTO_DOMICILIO)+')' : 'A domicilio (a convenir)';
+}
 function verPedido(sc){
   var box=document.getElementById('pedidoBox'); if(!box||!D) return;
   if(numCarrito()===0){ box.innerHTML=''; return; }
@@ -199,10 +221,11 @@ function verPedido(sc){
   var _n=document.getElementById('pedNombre'); if(_n) nomV=_n.value;
   var _t=document.getElementById('pedNota'); if(_t) notaV=_t.value;
   var h='<div class="card"><h2>🧾 Tu pedido</h2>';
-  for(var k in carrito){ var p=D.productos[k]; if(!p) continue;
+  for(var k in carrito){
+    var p=productoPorClave(k); if(!p) continue;
     var pu=pedidoPago==='transferencia'?p.precio_transf:p.precio;
     h+='<div class="pedItem"><div><b>'+escA(p.nombre)+'</b><div class="margen">'+fmt(pu)+' c/u</div></div>'
-      +'<div class="mini"><button onclick="cambiarCant('+k+',-1)">−</button><span>'+carrito[k]+'</span><button onclick="cambiarCant('+k+',1)">+</button></div>'
+      +'<div class="mini"><button onclick="cambiarCant(\''+escA(k).replace(/'/g,"\\'")+'\',-1)">−</button><span>'+carrito[k]+'</span><button onclick="cambiarCant(\''+escA(k).replace(/'/g,"\\'")+'\',1)">+</button></div>'
       +'<b>'+fmt(pu*carrito[k])+'</b></div>';
   }
   h+='<p style="margin:.8rem 0 .3rem;font-weight:700">¿Cómo pagas?</p>';
@@ -210,7 +233,7 @@ function verPedido(sc){
   h+='<span class="pill'+(pedidoPago==='transferencia'?' on':'')+'" onclick="setPago(\'transferencia\')">Transferencia (+30%)</span>';
   h+='<p style="margin:.8rem 0 .3rem;font-weight:700">¿Cómo lo quieres?</p>';
   h+='<span class="pill'+(pedidoEntrega==='recoger'?' on':'')+'" onclick="setEntrega(\'recoger\')">Lo recojo</span>';
-  h+='<span class="pill'+(pedidoEntrega==='domicilio'?' on':'')+'" onclick="setEntrega(\'domicilio\')">A domicilio'+(COSTO_DOMICILIO>0?' (+'+fmt(COSTO_DOMICILIO)+')':'')+'</span>';
+  h+='<span class="pill'+(pedidoEntrega==='domicilio'?' on':'')+'" onclick="setEntrega(\'domicilio\')">'+etiquetaDomicilio()+'</span>';
   var t=totalesCarrito();
   var base=pedidoPago==='transferencia'?t.tr:t.ef;
   var fee=pedidoEntrega==='domicilio'?COSTO_DOMICILIO:0;
@@ -220,7 +243,7 @@ function verPedido(sc){
   h+='<input class="pedInput" id="pedNombre" placeholder="Tu nombre" maxlength="60" value="'+escA(nomV)+'">';
   h+='<input class="pedInput" id="pedNota" placeholder="Nota: ej. lo recojo a las 5" maxlength="120" value="'+escA(notaV)+'">';
   h+='<button class="acc" onclick="enviarPedido()">Enviar pedido por WhatsApp</button>';
-  h+='<p class="margen" style="margin-top:.6rem">El pedido llega al WhatsApp de Alo Rico Rico. Te confirmamos disponibilidad antes de prepararlo.</p></div>';
+  h+='<p class="margen" style="margin-top:.6rem">El pedido llega por WhatsApp. Te confirmamos disponibilidad antes de prepararlo.</p></div>';
   box.innerHTML=h;
   if(sc) box.scrollIntoView({behavior:'smooth',block:'start'});
 }
@@ -234,13 +257,15 @@ function enviarPedido(){
   var t=totalesCarrito();
   var base=pedidoPago==='transferencia'?t.tr:t.ef;
   var fee=pedidoEntrega==='domicilio'?COSTO_DOMICILIO:0;
-  var lineas=['🛍️ Nuevo pedido — Alo Rico Rico',''];
-  for(var k in carrito){ var p=D.productos[k]; if(!p) continue;
+  var lineas=['🛍️ Nuevo pedido',''];
+  for(var k in carrito){
+    var p=productoPorClave(k); if(!p) continue;
     var pu=pedidoPago==='transferencia'?p.precio_transf:p.precio;
-    lineas.push('• '+carrito[k]+'x '+p.nombre+' — '+fmt(pu*carrito[k])); }
+    lineas.push('• '+carrito[k]+'x '+p.nombre+' — '+fmt(pu*carrito[k]));
+  }
   lineas.push('');
   lineas.push('Pago: '+(pedidoPago==='transferencia'?'Transferencia':'Efectivo'));
-  lineas.push('Entrega: '+(pedidoEntrega==='domicilio'?'Domicilio'+(fee>0?' (+'+fmt(fee)+')':''):'Lo recojo'));
+  lineas.push('Entrega: '+(pedidoEntrega==='domicilio'?(COSTO_DOMICILIO>0?'Domicilio (+'+fmt(COSTO_DOMICILIO)+')':'Domicilio (a convenir)'):'Lo recojo'));
   lineas.push('Total: '+fmt(base+fee));
   lineas.push('Cliente: '+nombre);
   if(nota && nota.value.trim()) lineas.push('Nota: '+nota.value.trim());
@@ -253,9 +278,9 @@ document.getElementById('prods').addEventListener('click',function(e){
   var b=e.target.closest?e.target.closest('[data-add],[data-i]'):null;
   if(!b) return;
   var add=b.getAttribute('data-add');
-  if(add!==null && add!==''){ cambiarCant(parseInt(add,10),1); return; }
+  if(add!==null && add!==''){ cambiarCant(add,1); return; }
   var bi=b.getAttribute('data-i');
-  if(bi!==null && bi!==''){ cambiarCant(parseInt(bi,10),parseInt(b.getAttribute('data-d'),10)||0); }
+  if(bi!==null && bi!==''){ cambiarCant(bi,parseInt(b.getAttribute('data-d'),10)||0); }
 });
 cargar();
 </script>
